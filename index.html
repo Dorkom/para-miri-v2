@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2360">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Una carta de diciembre que zarpa hacia ti. Desliza para leerla hasta el final.">
+<title>Para Miri 🎄</title>
+<meta property="og:title" content="El viaje de diciembre · una carta para Miri">
+<meta property="og:description" content="Los adiós de verdad no se dan por Den Den Mushi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dorkom.github.io/para-miri-v2/">
+<meta property="og:image" content="https://dorkom.github.io/para-miri-v2/img/web/k1-puerto.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1920">
+<!--
+  NOTA DE PRODUCCIÓN — k3-cubierta.png se está re-renderizando en paralelo.
+  Cuando el PNG nuevo esté listo, regenerar su versión web con PowerShell + System.Drawing:
+
+    Add-Type -AssemblyName System.Drawing
+    $img=[System.Drawing.Image]::FromFile('img\k3-cubierta.png')
+    $bmp=New-Object System.Drawing.Bitmap($img.Width,$img.Height)
+    $g=[System.Drawing.Graphics]::FromImage($bmp); $g.Clear([System.Drawing.Color]::FromArgb(16,23,59))
+    $g.DrawImage($img,0,0,$img.Width,$img.Height); $g.Dispose()
+    $codec=[System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? { $_.MimeType -eq 'image/jpeg' }
+    $ep=New-Object System.Drawing.Imaging.EncoderParameters(1)
+    $ep.Param[0]=New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality,[long]82)
+    $bmp.Save('img\web\k3-cubierta.jpg',$codec,$ep); $bmp.Dispose(); $img.Dispose()
+
+  La página referencia img/web/k3-cubierta.jpg — al actualizar el JPG, la carta toma el fondo nuevo sola.
+-->
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/web/k1-puerto.jpg">
+<link rel="preload" as="image" href="img/web/k2-grandline.jpg">
+<style>
+/* ============ base ============ */
+* { -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; touch-action: pan-y pinch-zoom; }
+body {
+  margin: 0; background: #10173B; color: #d8ddea;
+  font-family: 'Alegreya', Georgia, 'Times New Roman', serif;
+  overflow-x: hidden; overflow-x: clip;
+  touch-action: pan-y pinch-zoom;
+}
+button { font-family: inherit; touch-action: manipulation; }
+p { orphans: 3; widows: 3; }
+
+:root {
+  --night: #1B2360;
+  --cream: #f2e8d5;
+  --gold: #d9a441; --gold2: #e8c268; --golddim: #b98a2e;
+  --red: #7a1f2b;
+  --ink: #32271a;
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --sa-l: env(safe-area-inset-left, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
+}
+
+/* ============ dioramas (fondos 3D full-screen) ============ */
+.diorama { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; opacity: 0;
+  background-color: #10173B; background-position: center; background-size: cover; background-repeat: no-repeat;
+  pointer-events: none; will-change: transform, opacity; transform: scale(1); }
+#k1 { opacity: 1; background-image: url("img/web/k1-puerto.jpg"); }
+#k2 { background-image: url("img/web/k2-grandline.jpg"); }
+/* k3-k5: data-bg + carga perezosa al acercarse (el JS pone el background-image) */
+
+/* ============ contenido ============ */
+#page { position: relative; z-index: 10; }
+
+/* --- K1 · el puerto --- */
+#s1 { position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; justify-content: center; }
+#heroInner { position: relative; z-index: 2; text-align: center; max-width: 30rem;
+  padding: calc(10vh + var(--sa-t)) 6vw 26vh; margin: 0 auto; }
+.heroPanel { background: rgba(10, 15, 40, .55); border: 1px solid rgba(232, 194, 104, .16);
+  border-radius: 22px; padding: 2.2rem 1.6rem 2.4rem; }
+.kicker { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #b8c4dd; margin: 0 0 1.2rem; }
+#heroTitle { font-family: 'Pirata One', 'Alegreya', Georgia, serif; font-weight: 400;
+  font-size: 3rem; font-size: clamp(2.7rem, 12.5vw, 4.6rem); line-height: 1.04; color: var(--gold2);
+  margin: 0 0 1rem; text-shadow: 0 3px 18px rgba(0,0,0,.55); }
+.heroSub { font-style: italic; font-size: 1.05rem; color: #c4cde4; margin: 0; }
+
+.hintWrap { position: absolute; left: 0; right: 0; bottom: 24vh; display: flex; justify-content: center; z-index: 3; }
+#hint { display: inline-flex; flex-direction: column; align-items: center;
+  background: none; border: 0; color: #d5dcec; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+  padding: 12px 22px; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.chev { width: 30px; height: 18px; margin-bottom: 6px; animation: hintbob 2.2s ease-in-out infinite; }
+@keyframes hintbob { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(7px); opacity: 1; } }
+
+/* --- K2 · la Grand Line --- */
+#s2 { position: relative; min-height: 170vh; min-height: 170svh; }
+#route { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#routePath { stroke: var(--gold); stroke-width: 2.4; stroke-dasharray: 1 11; stroke-linecap: round; fill: none; opacity: .5; }
+.postmark-wrap { position: absolute; left: 0; right: 0; top: 40%; display: flex; justify-content: center; }
+.postmark { width: 172px; background: var(--cream); color: #4a3413; padding: 13px 13px 12px;
+  border-radius: 3px; box-shadow: 0 12px 28px rgba(0,0,0,.45); text-align: center; will-change: transform; }
+.postmark .stamp { display: block; width: 74px; height: auto; margin: 0 auto; }
+.pm1 { font-size: 11px; letter-spacing: .3em; font-weight: 700; color: #5a3d15; margin: 10px 0 2px; }
+.pm2 { font-style: italic; font-size: 14.5px; color: #6b4a1e; margin: 0; }
+.pm3 { font-size: 11px; color: #8a6a35; margin: 5px 0 0; font-style: italic; }
+.microHint { position: absolute; left: 0; right: 0; bottom: 6vh; display: flex; flex-direction: column;
+  align-items: center; color: #d5dcec; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }
+
+/* --- K3 · la carta (zona de lectura) --- */
+#letter { position: relative; padding: 4vh max(5vw, calc(var(--sa-r) + 14px)) 12vh max(5vw, calc(var(--sa-l) + 14px)); }
+.sheet { position: relative; max-width: 620px; margin: 0 auto; will-change: transform, opacity; }
+.sheet::before { content: ""; position: absolute; top: -18px; left: -14px; right: -14px; bottom: -18px;
+  background: radial-gradient(ellipse 58% 44% at 50% 52%, rgba(2,6,18,.24), rgba(2,6,18,0) 64%);
+  z-index: -1; pointer-events: none; }
+.sheet-bg { position: absolute; top: -18px; left: -14px; width: calc(100% + 28px); height: calc(100% + 36px);
+  pointer-events: none; }
+.compass { position: absolute; width: 78px; height: 78px; opacity: .15; pointer-events: none; }
+.compass--tr { top: 30px; right: 24px; }
+.compass--bl { bottom: 30px; left: 24px; }
+.sheet-inner { position: relative; padding: 3rem 1.75rem 3.4rem; color: var(--ink);
+  font-size: 18px; line-height: 1.88; text-align: left;
+  hyphens: auto; -webkit-hyphens: auto; }
+.sheet-inner p { margin: 0 0 1.6em; }
+.salutation { font-size: 1.3em; font-weight: 700; color: #58231a; margin: 0 0 1.8em !important; }
+.dropcap { float: left; display: inline-block; font-family: 'Pirata One', 'Alegreya', Georgia, serif; font-size: 3.4em; line-height: .82;
+  color: #58231a; padding: .03em .12em 0 0; }
+.ddm-phrase { color: #201509;
+  background-image: linear-gradient(90deg, #b98a2e, #e0b45c);
+  background-repeat: no-repeat; background-position: 0 96%; background-size: 100% 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: 1px; }
+.divider { display: flex; justify-content: center; margin: 2.2em 0; }
+.wheel { width: 44px; height: 44px; opacity: .75; animation: spin 26s linear infinite; transform-box: fill-box; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mini-ddm-wrap { display: flex; justify-content: center; margin: .2rem 0 1.8rem; }
+.mini-ddm { width: 54px; height: auto; opacity: .95; }
+.firma { position: relative; text-align: right; font-style: italic; font-weight: 700;
+  font-size: 1.55em; color: var(--red); margin: 2.4em 0 0 !important; }
+#flourish { display: block; width: 190px; max-width: 62%; height: auto; margin: .25rem 0 0 auto; opacity: .9; }
+#copo { position: absolute; left: -4px; top: 40%; width: 30px; height: 30px; margin-top: -15px; opacity: .95; }
+
+/* --- K4 · el Cusco --- */
+#s4 { position: relative; min-height: 150vh; min-height: 150svh; }
+
+/* --- K5 · la llegada --- */
+#s5 { position: relative; min-height: 120vh; min-height: 120svh; }
+.mc-wrap { position: absolute; left: 0; right: 0; top: 42%; display: flex; justify-content: center; padding: 0 6vw; }
+#microcierre { font-style: italic; color: #ccd5ec; font-size: .95rem; letter-spacing: .05em; opacity: .92; text-align: center; margin: 0; }
+
+/* ============ nieve sutil sobre los dioramas ============ */
+#snow { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; pointer-events: none; }
+
+/* ============ botón Den Den Mushi ============ */
+#ddmWrap { position: fixed; right: calc(16px + var(--sa-r)); bottom: calc(18px + var(--sa-b)); z-index: 40; }
+#ddmBtn { position: relative; display: block; width: 62px; height: 62px; border-radius: 50%;
+  border: 2px solid #8c6a1f; background: radial-gradient(circle at 34% 30%, #263555, #101b36 72%);
+  box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 0 0 1px rgba(232,194,104,.22);
+  padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#ddmBtn:active { transform: scale(.94); }
+#ddmBtn svg { display: block; width: 100%; height: 100%; }
+#ddmBtn .ring { position: absolute; top: -6px; left: -6px; right: -6px; bottom: -6px; border-radius: 50%;
+  border: 1.5px solid rgba(232,194,104,.5); opacity: 0; pointer-events: none; }
+#ddmBtn.ringing .ring { animation: ringout 1s ease-out; }
+#ddmBtn.ringing .ring.r2 { animation-delay: .14s; }
+@keyframes ringout { 0% { opacity: .8; transform: scale(.82); } 100% { opacity: 0; transform: scale(1.75); } }
+#ddmBubble { position: absolute; right: 72px; bottom: 12px; background: var(--cream); color: #4a3413;
+  font-size: .82rem; font-style: italic; padding: 7px 12px; border-radius: 12px 12px 12px 3px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.4); opacity: 0; transform: translateY(6px) scale(.9);
+  transform-origin: right bottom; transition: opacity .25s ease, transform .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none; white-space: nowrap; }
+#ddmBubble.on { opacity: 1; transform: translateY(0) scale(1); }
+
+/* ============ progreso ============ */
+#progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 45;
+  background: linear-gradient(90deg, #8c6a1f, #e8c268); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none; }
+
+/* ============ fade de párrafos (modo normal y compat) ============ */
+p.compat-hide { opacity: 0; transform: translateY(14px); }
+p.compat-in { opacity: 1; transform: none; transition: opacity .3s ease, transform .3s ease; }
+
+/* ============ modo compat: TODO el texto visible siempre ============ */
+body.compat .ln, body.compat .wd, body.compat .dropcap, body.compat .salutation,
+body.compat #p1, body.compat .firma, body.compat .sheet, body.compat #microcierre,
+body.compat .postmark, body.compat .stamp, body.compat #copo, body.compat #flourish,
+body.compat #heroTitle { opacity: 1 !important; transform: none !important; }
+body.compat .ddm-phrase { background-size: 100% 2px !important; }
+body.compat #flourishPath { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+
+/* ============ reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- dioramas: 5 fondos 3D full-screen, la cámara vuela entre ellos -->
+<div class="diorama" id="k1" aria-hidden="true"></div>
+<div class="diorama" id="k2" aria-hidden="true"></div>
+<div class="diorama" id="k3" data-bg="img/web/k3-cubierta.jpg" aria-hidden="true"></div>
+<div class="diorama" id="k4" data-bg="img/web/k4-cusco.jpg" aria-hidden="true"></div>
+<div class="diorama" id="k5" data-bg="img/web/k5-llegada.jpg" aria-hidden="true"></div>
+
+<div id="page">
+
+  <!-- K1 · EL PUERTO -->
+  <section id="s1">
+    <div id="heroInner">
+      <div class="heroPanel">
+        <p class="kicker">Den Den Mushi · transmisión en curso</p>
+        <h1 id="heroTitle">El viaje de diciembre</h1>
+        <p class="heroSub">una carta que zarpa hacia ti</p>
+      </div>
+    </div>
+    <div class="hintWrap">
+      <button id="hint" type="button" aria-label="Comenzar la travesía">
+        <svg class="chev" viewBox="0 0 30 18" aria-hidden="true">
+          <path d="M3 4 L15 11 L27 4" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M3 11 L15 18 L27 11" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".55"/>
+        </svg>
+        <span>desliza para zarpar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- K2 · LA GRAND LINE -->
+  <section id="s2" aria-label="La travesía">
+    <svg id="route" viewBox="0 0 390 560" preserveAspectRatio="none" aria-hidden="true">
+      <path id="routePath" d="M6 540 C 120 500 40 430 150 380 C 250 336 60 300 190 250 C 300 208 260 140 195 105"/>
+    </svg>
+    <div class="postmark-wrap">
+      <div class="postmark">
+        <svg class="stamp" viewBox="0 0 70 84" aria-hidden="true">
+          <rect x="2" y="2" width="66" height="80" rx="3" fill="#f7efdc" stroke="#b98a2e" stroke-width="1.6" stroke-dasharray="3.2 3"/>
+          <rect x="7" y="7" width="56" height="70" fill="none" stroke="#caa14e" stroke-width=".8"/>
+          <line x1="35" y1="60" x2="35" y2="30" stroke="#8c6a1f" stroke-width="1.6"/>
+          <path d="M36 32 L54 56 L36 56 Z" fill="#b98a2e"/>
+          <path d="M34 36 L20 56 L34 56 Z" fill="#caa14e" opacity=".8"/>
+          <path d="M16 60 Q35 70 54 60 L47 68 Q35 74 23 68 Z" fill="#8c6a1f"/>
+          <path d="M14 74 Q 22 70 30 74 T 46 74 T 62 74" stroke="#8c6a1f" stroke-width="1.2" fill="none"/>
+          <text x="58" y="79" text-anchor="end" font-family="Alegreya, Georgia, serif" font-size="9" fill="#8c6a1f">24</text>
+        </svg>
+        <p class="pm1">GRAND LINE</p>
+        <p class="pm2">24 de diciembre</p>
+        <p class="pm3">rumbo: la casa de Miri</p>
+      </div>
+    </div>
+    <div class="microHint">
+      <svg class="chev" viewBox="0 0 30 18" aria-hidden="true">
+        <path d="M3 4 L15 11 L27 4" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M3 11 L15 18 L27 11" stroke="#d9a441" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".55"/>
+      </svg>
+      <span>sigue bajando</span>
+    </div>
+  </section>
+
+  <!-- K3 · LA CARTA (zona de lectura) -->
+  <main id="letter">
+    <div class="sheet">
+      <svg class="sheet-bg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="paperG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6eeda"/>
+            <stop offset=".5" stop-color="#efe3c6"/>
+            <stop offset="1" stop-color="#e9dbb8"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#paperG)" stroke="#d3bf93" stroke-width="2" d="M18 22 L92 13 L170 19 L248 10 L330 21 L408 12 L486 22 L562 12 L640 20 L718 11 L796 21 L872 13 L950 22 L986 88 L978 170 L986 252 L977 332 L986 414 L976 494 L985 574 L977 654 L986 734 L978 814 L986 892 L982 980 L908 986 L830 977 L752 986 L672 978 L592 986 L512 977 L432 986 L352 978 L272 986 L192 977 L112 986 L30 980 L22 900 L30 820 L21 740 L30 660 L22 580 L30 500 L21 420 L30 340 L22 260 L30 180 L18 96 Z"/>
+        <ellipse cx="760" cy="300" rx="80" ry="46" fill="#c9b183" opacity=".12"/>
+        <ellipse cx="240" cy="700" rx="110" ry="40" fill="#c9b183" opacity=".1"/>
+        <ellipse cx="520" cy="180" rx="50" ry="26" fill="#c9b183" opacity=".08"/>
+        <rect x="46" y="46" width="908" height="908" rx="10" fill="none" stroke="#b98a2e" stroke-width="2.6" opacity=".85"/>
+        <rect x="64" y="64" width="872" height="872" rx="6" fill="none" stroke="#caa14e" stroke-width="1.1" opacity=".7"/>
+      </svg>
+      <svg class="compass compass--tr" viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="30" fill="none" stroke="#8c6a1f" stroke-width="1.4"/>
+        <circle r="22" fill="none" stroke="#8c6a1f" stroke-width=".8" opacity=".7"/>
+        <path d="M0 -30 L4 -4 L30 0 L4 4 L0 30 L-4 4 L-30 0 L-4 -4 Z" fill="#8c6a1f" opacity=".55"/>
+        <path d="M0 -22 L2.6 -2.6 L22 0 L2.6 2.6 L0 22 L-2.6 2.6 L-22 0 L-2.6 -2.6 Z" fill="#8c6a1f" opacity=".3" transform="rotate(45)"/>
+        <circle r="2.6" fill="#8c6a1f"/>
+      </svg>
+      <svg class="compass compass--bl" viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="30" fill="none" stroke="#8c6a1f" stroke-width="1.4"/>
+        <circle r="22" fill="none" stroke="#8c6a1f" stroke-width=".8" opacity=".7"/>
+        <path d="M0 -30 L4 -4 L30 0 L4 4 L0 30 L-4 4 L-30 0 L-4 -4 Z" fill="#8c6a1f" opacity=".55"/>
+        <path d="M0 -22 L2.6 -2.6 L22 0 L2.6 2.6 L0 22 L-2.6 2.6 L-22 0 L-2.6 -2.6 Z" fill="#8c6a1f" opacity=".3" transform="rotate(45)"/>
+        <circle r="2.6" fill="#8c6a1f"/>
+      </svg>
+      <div class="sheet-inner">
+<svg class="hat-seal" viewBox="0 0 100 58" aria-hidden="true">
+          <ellipse cx="50" cy="30" rx="46" ry="25" fill="none" stroke="#B98A2E" stroke-width="1.4" opacity=".45" stroke-dasharray="3 4"/>
+          <ellipse cx="50" cy="35" rx="26" ry="7" fill="#A8643A" stroke="#6B3E22" stroke-width="2"/>
+          <path d="M32 35 Q 32 15 50 15 Q 68 15 68 35 Z" fill="#B8734A" stroke="#6B3E22" stroke-width="2"/>
+          <path d="M33 30.5 Q 50 24.5 67 30.5 L 67 35.5 Q 50 29.5 33 35.5 Z" fill="#B5382B"/>
+          <path d="M39 21 Q 45 17 53 17" fill="none" stroke="#C9885C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p class="salutation">Miri:</p>
+        <p class="p1" id="p1"><span class="dropcap">E</span>mpecé esta carta cinco veces y las cinco se me fueron a lo mismo, así que ya sé que no es una carta de Navidad: es una carta de diciembre disfrazada de guirnalda. Igual léela hasta el final; lo que no se dice en diciembre se pudre en enero.</p>
+        <p class="pl">Primero lo importante, que nunca es lo primero que uno dice: espero que tu mamá esté mejor. Tú sostienes la casa entera con esa terquedad tuya de hermana mayor, que prefiere cargarlo todo antes que pedir un favor, mientras los demás duermen la siesta. Yo, desde acá, a dos provincias de distancia, lo único que hice fue fallarte bien: te dije que lo pensaras, como si el amor fuera un problema de aritmética, cuando debía decirte construyámoslo, y al diablo los planos. Fue miedo, Miri, no fue falta de quererte. De eso sí me arrepiento, y de diciembre también.</p>
+        <p class="pl">No sé si volveremos. Ya no te lo pregunto ni te lo pido: dejo la duda donde está, que es más o menos donde la tengo yo. Pero te extraño de una manera poco decente, y a veces directamente indecente: sueño contigo, te pienso a deshoras. Otras veces, para que no digas que soy puro apetito, te extraño de la manera más decente del mundo: una vez soñé que no hacíamos nada, que yo solo dormía abrazado a ti; desperté descansado como nunca y el día entero me pareció una estafa. Y te confieso algo por lo que no pienso pedirte perdón: me hace ruido pensar que por ahí hay hombres de buenos ojos escribiéndote. No es celos de dueño, que ya no lo soy; es envidia de sus oportunidades. Tampoco me pediste que te esperara, y sin embargo te espero. Cada quien ordena su desorden como puede.</p>
+        <p class="pl">Lima, aquella primera noche: tú recién llegada de recorrer el centro, yo ese día trabajando de mentira, que es como se trabaja cuando uno espera la noche. Los dos queríamos lo mismo con la misma prisa, y yo dije todavía no; y no fue por santo, fue por codicioso: no quería un rato, quería la vida entera, y la vida entera no se da en forma de adelanto. Después aprendí otras codicias: dormir abrazado a tu espalda con esa felicidad animal de los niños con su osito, que tienen algo suave y enorme solo para ellos; despertarte a medianoche, no por insomnio sino por apetito. Y tu risa, que nunca aprendió a reír bajito, y tu optimismo de mala muerte, y las conversaciones de ocho a doce, que en nuestro idioma ya era trasnochar. Doce siempre nos llegaba temprano, ¿te acuerdas? Nunca aprendimos a pedirle prórroga a la noche.</p>
+        <div class="divider" aria-hidden="true">
+          <svg class="wheel" viewBox="0 0 48 48">
+            <g stroke="#8c6a1f" fill="none" stroke-width="1.8">
+              <circle cx="24" cy="24" r="15.5"/>
+              <g transform="rotate(0 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(45 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(90 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(135 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(180 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(225 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(270 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(315 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <circle cx="24" cy="24" r="4.5" fill="#8c6a1f" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        <p class="pl" id="p5">Yo había imaginado otro diciembre: un especial de Navidad de One Piece, los dos, abrazados, con el menor esfuerzo posible, como esas parejas a las que uno les tiene envidia sana. Era mi fantasía más simple, mi manera de ensayar un futuro ordinario. Tú dijiste enero, y en enero sigue anotada: yo cumplo las fantasías que se me quedan pendientes, es la única disciplina que me queda. Y ya que estamos: <span class="ddm-phrase">los adiós de verdad no se dan por Den Den Mushi</span>. Pusimos demasiado en esto — buses, plata, esas noches de ocho a doce, tu risa, mis malos chistes — para que se termine con un mensaje leído y un "visto" de esos. Hablando de vistos, una confesión: los activé recién cuando terminamos — pésimo momento para modernizarme — y qué cosa descubrí: tú tampoco los tenías activados, nunca. Todo ese tiempo hablándonos sin comprobantes, por pura fe; ni tú me revisabas ni yo te revisaba. Contado así, hasta parece una virtud.</p>
+        <div class="mini-ddm-wrap" aria-hidden="true">
+          <svg class="mini-ddm" viewBox="0 0 64 52">
+            <g class="ddm-shake">
+              <line x1="16" y1="28" x2="13" y2="20" stroke="#c7d3e2" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="24" y1="26" x2="22" y2="18" stroke="#c7d3e2" stroke-width="2.4" stroke-linecap="round"/>
+              <g id="miniEyesClosed">
+                <path d="M10 19 q3 2.6 6 0" stroke="#6a7a92" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <path d="M19 17 q3 2.6 6 0" stroke="#6a7a92" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </g>
+              <g id="miniEyesOpen" opacity="0">
+                <circle cx="13" cy="19" r="3" fill="#fff"/><circle cx="13.8" cy="19.6" r="1.4" fill="#1c2740"/>
+                <circle cx="22" cy="17" r="3" fill="#fff"/><circle cx="22.8" cy="17.6" r="1.4" fill="#1c2740"/>
+              </g>
+              <path d="M8 44 C 6 32 14 26 24 26 L 40 26 C 50 26 56 32 56 40 C 56 47 50 49 42 49 L 18 49 C 11 49 8.6 47 8 44 Z" fill="#c7d3e2"/>
+              <circle cx="40" cy="26" r="17" fill="#a63d4e"/>
+              <circle cx="40" cy="26" r="17" fill="none" stroke="#6e1a26" stroke-width="1.6"/>
+              <path d="M40 26 a2.5 2.5 0 0 1 2.5 2.5 a5 5 0 0 1 -5 5 a8.5 8.5 0 0 1 -8.5 -8.5 a12.5 12.5 0 0 1 12.5 -12.5 a16 16 0 0 1 16 16" stroke="#f2e0c4" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M12 40 q 4 3 8 1" stroke="#7c5a68" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <p class="pl">Vi tus estados de diciembre, Miri: esos deseos que sueltas al aire para que nadie se atreva a responderte. No respondí ninguno, porque el reglamento nuevo dice que ya no me toca. Pero esta carta es mía, y en ella sí me toca, así que allá va la respuesta a todos: el Cusco sigue en pie, sin condiciones y sin letra chica. Cuando tu mamá esté mejor y puedas darte un respiro, después de Año Nuevo, el fin de semana que elijas. Yo me encargo de todo, incluido el frío: dicen que en Cusco hace un frío que obliga a juntarse, y yo confío en la meteorología. Si al final es un adiós, que sea un adiós con vistas y no una despedida de dos líneas. Y te debo un maratón de One Piece que pienso cobrar con intereses.</p>
+        <div class="divider" aria-hidden="true">
+          <svg class="wheel" viewBox="0 0 48 48">
+            <g stroke="#8c6a1f" fill="none" stroke-width="1.8">
+              <circle cx="24" cy="24" r="15.5"/>
+              <g transform="rotate(0 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(45 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(90 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(135 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(180 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(225 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(270 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <g transform="rotate(315 24 24)"><line x1="24" y1="8.5" x2="24" y2="3"/><circle cx="24" cy="2.6" r="2.3" fill="#8c6a1f" stroke="none"/></g>
+              <circle cx="24" cy="24" r="4.5" fill="#8c6a1f" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        <p class="pl">Los corsets los elegí uno por uno pensando en ti. Es lo único que todavía me sale sin ningún esfuerzo.</p>
+        <p class="pl">No hace falta que me respondas ni hoy ni en enero. Leéla de a poquitos, como se toman los buenos tragos. Y cuando quieras escribirme, ahí voy a estar: tengo memoria, tengo tiempo y un invierno entero para esperar.</p>
+        <p class="pl">Feliz Navidad, Miri. Que tu mamá mejore. Que tus ensayos de caporal te salgan como mereces. Y que la vida te trate con la misma generosidad con que tú tratas a los tuyos.</p>
+        <p class="firma"><span class="firma-name">Erik Vargas</span>
+          <svg id="flourish" viewBox="0 0 190 24" aria-hidden="true">
+            <path id="flourishPath" d="M4 14 C 44 2 76 24 108 12 C 136 3 158 18 186 10" stroke="#b98a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg id="copo" viewBox="0 0 30 30" aria-hidden="true">
+            <g stroke="#8c6a1f" stroke-width="1.6" stroke-linecap="round" fill="none">
+              <path d="M15 2 V28"/>
+              <path d="M3.3 8.5 L26.7 21.5"/>
+              <path d="M3.3 21.5 L26.7 8.5"/>
+              <path d="M12 5 L15 8 L18 5"/>
+              <path d="M12 25 L15 22 L18 25"/>
+            </g>
+            <circle cx="15" cy="15" r="2" fill="#b98a2e"/>
+          </svg>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- K4 · EL CUSCO (solo visual) -->
+  <section id="s4" aria-label="El vuelo al Cusco"></section>
+
+  <!-- K5 · LA LLEGADA -->
+  <section id="s5" aria-label="La llegada">
+    <div class="mc-wrap"><p id="microcierre">— fin de la carta. El resto, en enero —</p></div>
+  </section>
+</div>
+
+<!-- nieve -->
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- botón Den Den Mushi -->
+<div id="ddmWrap">
+  <span id="ddmBubble" aria-hidden="true">purupuru purupuru</span>
+  <button id="ddmBtn" type="button" aria-label="Hacer sonar el Den Den Mushi">
+    <span class="ring"></span><span class="ring r2"></span>
+    <svg viewBox="0 0 96 96" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8c6a1f"/>
+          <stop offset=".5" stop-color="#e8c268"/>
+          <stop offset="1" stop-color="#8c6a1f"/>
+        </linearGradient>
+      </defs>
+      <circle cx="48" cy="48" r="45" fill="#101b36" stroke="url(#goldring)" stroke-width="2.5"/>
+      <circle cx="48" cy="48" r="41" fill="none" stroke="rgba(232,194,104,.25)" stroke-width="1"/>
+      <g class="ddm-shake">
+        <path d="M16 74 C 14 60 24 52 36 52 L 58 52 C 70 52 78 60 78 70 C 78 79 71 82 60 82 L 28 82 C 20 82 17 79 16 74 Z" fill="#c7d3e2"/>
+        <path d="M20 80 C 40 86 64 84 74 78 C 72 81 66 82 60 82 L 28 82 C 24 82 21.4 81.4 20 80 Z" fill="rgba(20,30,50,.18)"/>
+        <circle cx="60" cy="50" r="24" fill="#a63d4e"/>
+        <circle cx="60" cy="50" r="24" fill="none" stroke="#6e1a26" stroke-width="2"/>
+        <path d="M60 50 a3 3 0 0 1 3 3 a6.5 6.5 0 0 1 -6.5 6.5 a11 11 0 0 1 -11 -11 a16 16 0 0 1 16 -16 a21.5 21.5 0 0 1 21.5 21.5" stroke="#f2e0c4" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="50" cy="38" r="7" fill="rgba(255,255,255,.14)"/>
+        <g id="ddmEyes">
+          <line x1="26" y1="56" x2="20" y2="38" stroke="#c7d3e2" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="36" y1="54" x2="31" y2="34" stroke="#c7d3e2" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="20" cy="36" r="4.6" fill="#fff"/>
+          <circle cx="31" cy="32" r="4.6" fill="#fff"/>
+          <circle cx="21.4" cy="36.6" r="2.1" fill="#1c2740"/>
+          <circle cx="32.4" cy="32.6" r="2.1" fill="#1c2740"/>
+        </g>
+        <path d="M20 70 q 5 5 11 2" stroke="#7c5a68" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="66" r="3.2" fill="rgba(255,130,150,.28)"/>
+      </g>
+    </svg>
+  </button>
+</div>
+
+<!-- barra de progreso -->
+<div id="progress" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script>
+/*MAIN*/
+(function () {
+  "use strict";
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+
+  var REDUCED = false;
+  try { REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+
+  var hasGSAP = !!(window.gsap && window.ScrollTrigger);
+  var hasSplit = false, hasDraw = false;
+
+  var windC = 0;
+
+  /* ================= TELEMETRÍA (?debug) + MODO COMPAT (?compat) ================= */
+  var letterFx = [];
+  var revealMode = "—";
+  var COMPAT = { on: false, reason: "" };
+  var rescueLog = { active: false, total: 0 };
+  var jsErrors = [], initErrs = 0;
+
+  var DBG = false, FORCEC = false;
+  try {
+    var qs = location.search || "";
+    DBG = /(?:^|[?&])debug(?:[=&]|$)/.test(qs);
+    FORCEC = /(?:^|[?&])compat(?:[=&]|$)/.test(qs);
+  } catch (e) {}
+
+  var uaInfo = (function () {
+    var ua = "";
+    try { ua = navigator.userAgent || ""; } catch (e) {}
+    var r = { ua: ua, name: "?", version: "", os: "", chrome: 0, compatHint: "" }, m;
+    if ((m = ua.match(/HonorBrowser\/([\d.]+)/))) { r.name = "HonorBrowser"; r.version = m[1]; }
+    else if ((m = ua.match(/HuaweiBrowser\/([\d.]+)/))) { r.name = "HuaweiBrowser"; r.version = m[1]; }
+    else if ((m = ua.match(/MiuiBrowser\/([\d.]+)/i)) || (m = ua.match(/MiBrowser\/([\d.]+)/i))) { r.name = "Mi Browser"; r.version = m[1]; }
+    else if ((m = ua.match(/HBPC\/([\d.]+)/))) { r.name = "Huawei HBPC"; r.version = m[1]; }
+    else if ((m = ua.match(/SamsungBrowser\/([\d.]+)/))) { r.name = "Samsung Internet"; r.version = m[1]; }
+    else if ((m = ua.match(/YaBrowser\/([\d.]+)/))) { r.name = "Yandex"; r.version = m[1]; }
+    else if ((m = ua.match(/OPR\/([\d.]+)/))) { r.name = "Opera"; r.version = m[1]; }
+    else if ((m = ua.match(/Edg(?:e|A|iOS)?\/([\d.]+)/))) { r.name = "Edge"; r.version = m[1]; }
+    else if ((m = ua.match(/FxiOS\/([\d.]+)/))) { r.name = "Firefox iOS"; r.version = m[1]; }
+    else if ((m = ua.match(/Firefox\/([\d.]+)/))) { r.name = "Firefox"; r.version = m[1]; }
+    else if ((m = ua.match(/CriOS\/([\d.]+)/))) { r.name = "Chrome iOS"; r.version = m[1]; }
+    else if ((m = ua.match(/Chrome\/([\d.]+)/))) { r.name = "Chrome"; r.version = m[1]; }
+    else if ((m = ua.match(/Version\/([\d.]+)\s.*Safari/))) { r.name = "Safari"; r.version = m[1]; }
+    else if (ua.indexOf("Safari") >= 0) { r.name = "Safari"; }
+    if ((m = ua.match(/Android[ \/]([\d.]+)/))) r.os = "Android " + m[1];
+    else if ((m = ua.match(/(?:iPhone |CPU )OS ([\d_]+)/))) r.os = "iOS " + m[1].replace(/_/g, ".");
+    if ((m = ua.match(/(?:Chrome|Chromium|CriOS)\/([\d]+)/))) r.chrome = parseInt(m[1], 10) || 0;
+    var forks = ["HonorBrowser", "HuaweiBrowser", "HBPC", "MagicOS", "MiuiBrowser", "MiBrowser"], i;
+    for (i = 0; i < forks.length; i++) if (ua.indexOf(forks[i]) >= 0) { r.compatHint = "fork " + forks[i]; break; }
+    if (!r.compatHint && r.chrome && r.chrome < 110) r.compatHint = "Chromium " + r.chrome + " < 110";
+    return r;
+  })();
+
+  function noteErr(msg, src, benign) {
+    try {
+      jsErrors.push({ m: String(msg).slice(0, 110), s: String(src || "").slice(0, 70) });
+      if (jsErrors.length > 8) jsErrors.shift();
+      if (!benign) initErrs++;
+    } catch (e) {}
+  }
+  window.addEventListener("error", function (e) {
+    var msg = (e && e.message) || "error sin mensaje";
+    var src = ((e && e.filename) || "") + ":" + ((e && e.lineno) || 0);
+    noteErr(msg, src, /ResizeObserver|Script error/i.test(String(msg)));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = (e && e.reason) || null, msg = (r && r.message) ? r.message : String(r);
+    noteErr("promise: " + msg, "", /ResizeObserver|Script error/i.test(String(msg)));
+  });
+
+  function compatFade() {
+    if (REDUCED || !("IntersectionObserver" in window)) return;
+    var ps = $$(".sheet-inner p.pl");
+    if (!ps || !ps.length) return;
+    var io = null;
+    try {
+      io = new IntersectionObserver(function (en) {
+        for (var i = 0; i < en.length; i++) {
+          if (en[i].isIntersecting) { en[i].target.classList.add("compat-in"); io.unobserve(en[i].target); }
+        }
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    } catch (e) { return; }
+    ps.forEach(function (p) {
+      if (p.classList.contains("compat-in")) return;
+      p.classList.add("compat-hide");
+      io.observe(p);
+    });
+    setTimeout(function () {
+      ps.forEach(function (p) {
+        try {
+          var r = p.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.9 && r.bottom > 0) p.classList.add("compat-in");
+        } catch (e) { p.classList.add("compat-in"); }
+      });
+    }, 2500);
+  }
+
+  function enableCompat(reason) {
+    if (COMPAT.on) return;
+    COMPAT.on = true;
+    COMPAT.reason = reason || "?";
+    revealMode = "COMPAT (" + COMPAT.reason + ")";
+    try { document.body.classList.add("compat"); } catch (e) {}
+    try { if (typeof killAllFx === "function") killAllFx(); } catch (e) {}
+    try {
+      var fp = $("#flourishPath");
+      if (fp) { fp.style.strokeDasharray = ""; fp.style.strokeDashoffset = ""; }
+      var ph = $(".ddm-phrase");
+      if (ph) ph.style.backgroundSize = "";
+    } catch (e) {}
+    if (window.gsap) {
+      try {
+        var sels = [".salutation", "#p1", ".dropcap", ".firma", "#microcierre", ".sheet",
+                    ".postmark", ".stamp", "#copo", "#flourish", "#heroTitle", ".ln", ".wd"]
+          .filter(function (s) { return $(s); });
+        if (sels.length) gsap.set(sels, { clearProps: "opacity,transform" });
+      } catch (e) {}
+    }
+    compatFade();
+  }
+
+  var compatCTimer = null;
+  function armCompatC() {
+    if (compatCTimer) return;
+    compatCTimer = setTimeout(function () {
+      if (!COMPAT.on && initErrs >= 2) enableCompat("c: " + initErrs + " errores JS en init");
+    }, 5000);
+  }
+  try {
+    if (document.readyState === "complete") armCompatC();
+    else window.addEventListener("load", armCompatC);
+  } catch (e) { armCompatC(); }
+  setTimeout(armCompatC, 12000);
+
+  if (FORCEC) enableCompat("d: ?compat (manual)");
+  else if (uaInfo.compatHint) enableCompat("b: " + uaInfo.compatHint);
+
+  /* ================= DIAGNÓSTICO: solo visible con ?debug ================= */
+  if (DBG) (function () {
+    var panel = document.createElement("DIV");
+    panel.id = "dbgPanel";
+    var st = panel.style;
+    st.position = "fixed"; st.top = "0"; st.left = "0"; st.right = "0"; st.zIndex = "9999";
+    st.pointerEvents = "none"; st.background = "rgba(0,0,0,.85)"; st.color = "#fff";
+    st.font = "11px/1.5 Menlo, Consolas, 'Courier New', monospace";
+    st.padding = "6px 30px 8px 10px"; st.whiteSpace = "pre-wrap"; st.wordBreak = "break-all";
+    st.maxHeight = "42vh"; st.overflow = "hidden";
+    try { st.paddingTop = "calc(6px + env(safe-area-inset-top, 0px))"; } catch (e) {}
+    var body = document.createElement("DIV");
+    var btn = document.createElement("BUTTON");
+    btn.textContent = "×";
+    var bs = btn.style;
+    bs.position = "absolute"; bs.top = "3px"; bs.right = "3px"; bs.width = "30px"; bs.height = "30px";
+    bs.pointerEvents = "auto"; bs.background = "rgba(255,255,255,.15)"; bs.color = "#fff";
+    bs.border = "0"; bs.borderRadius = "6px"; bs.font = "bold 15px/30px sans-serif";
+    bs.cursor = "pointer"; bs.touchAction = "manipulation"; bs.textAlign = "center"; bs.padding = "0";
+    var timer = null;
+    btn.addEventListener("click", function () {
+      if (timer) clearInterval(timer);
+      if (panel.parentNode) panel.parentNode.removeChild(panel);
+    });
+    panel.appendChild(body);
+    panel.appendChild(btn);
+    document.body.appendChild(panel);
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function fcheck(f) {
+      try { return (document.fonts && document.fonts.check) ? (document.fonts.check("18px " + f) ? "sí" : "NO") : "?"; }
+      catch (e) { return "?"; }
+    }
+    function render() {
+      var stuck = 0, tot = 0;
+      try {
+        for (var f = 0; f < letterFx.length; f++) {
+          var grs = letterFx[f].groups; if (!grs) continue;
+          for (var i = 0; i < grs.length; i++) {
+            var gr = grs[i]; tot++;
+            if (!gr || !gr.trig || gr.done || gr.trig.progress >= 0.99) continue;
+            var r = gr.el.getBoundingClientRect();
+            if (r.top < window.innerHeight * 0.62 && r.bottom > 0) stuck++;
+          }
+        }
+      } catch (e) {}
+      var g = window.gsap, h = [];
+      h.push("NAVEGADOR: " + esc(uaInfo.name + " " + uaInfo.version + (uaInfo.os ? " · " + uaInfo.os : "")) +
+             (uaInfo.chrome ? " (Chromium " + uaInfo.chrome + ")" : ""));
+      h.push("UA: " + esc(uaInfo.ua.slice(0, 110) + (uaInfo.ua.length > 110 ? "…" : "")));
+      h.push("GSAP: " + (g ? ("v" + (g.version || "?")) : "NO CARGA") +
+             " · ScrollTrigger: " + (window.ScrollTrigger ? "sí" : "no") +
+             " · SplitText: " + (window.SplitText ? "sí" : "no") +
+             " · DrawSVG: " + (window.DrawSVGPlugin ? "sí" : "no"));
+      h.push("ERRORES JS: " + jsErrors.length);
+      for (var k = 0; k < Math.min(jsErrors.length, 5); k++) {
+        h.push('<span style="color:#ff6b6f">  × ' + esc(jsErrors[k].m) + " @" + esc(jsErrors[k].s) + "</span>");
+      }
+      h.push("REVEAL: " + esc(revealMode) + " · letterFx: " + letterFx.length + " entradas · grupos: " + tot +
+             ' · <span style="color:' + (stuck > 0 ? "#ff6b6f" : "#8fe3b0") + '">ATASCADOS: ' + stuck + "</span>");
+      h.push("PARACAÍDAS scroll: " + (rescueLog.active ? "ACTIVO (gesto en curso)" : "inactivo") +
+             " · activaciones total: " + rescueLog.total);
+      h.push("scrollY: " + Math.round(window.pageYOffset || 0) + " · innerHeight: " + window.innerHeight +
+             " · fonts: " + (document.fonts ? document.fonts.status : "?") +
+             " · Alegreya: " + fcheck("Alegreya") + " · Pirata One: " + fcheck('"Pirata One"'));
+      body.innerHTML = h.join("<br>");
+    }
+    render();
+    timer = setInterval(render, 500);
+  })();
+
+  /* ================= nieve sutil sobre los dioramas (<=60 copos, pausable) ================= */
+  (function () {
+    var cv = $("#snow"); if (!cv) return;
+    var ctx = cv.getContext && cv.getContext("2d"); if (!ctx) return;
+    var W = 0, H = 0, flakes = [], t = 0;
+    var visible = true, last = 0, rafId = 0;
+    var gsapDrive = !REDUCED && !!window.gsap;
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function make() {
+      flakes = [];
+      var n = Math.max(40, Math.min(60, Math.round(W * H / 9000)));
+      for (var i = 0; i < n; i++) {
+        flakes.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 0.8 + Math.random() * 1.6,
+          s: 12 + Math.random() * 22,
+          p: Math.random() * 6.283,
+          d: 5 + Math.random() * 12,
+          c: "rgba(255,248,240," + (0.25 + Math.random() * 0.3).toFixed(2) + ")"
+        });
+      }
+    }
+    function draw(dt) {
+      t += dt;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.s * dt;
+        f.x += (Math.sin(t * 0.6 + f.p) * f.d + windC * 60) * dt;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fillStyle = f.c; ctx.fill();
+      }
+    }
+    function shouldDraw() { return !document.hidden && visible; }
+    function loop(now) {
+      rafId = 0;
+      if (!shouldDraw()) return;
+      var dt = Math.min(((now || 0) - last) / 1000 || 0.016, 0.05);
+      last = now || 0;
+      draw(dt);
+      rafId = window.requestAnimationFrame(loop);
+    }
+    function arm() { if (!rafId) rafId = window.requestAnimationFrame(loop); }
+    size(); make();
+    window.addEventListener("resize", function () { size(); make(); if (REDUCED) draw(0); });
+    if (window.IntersectionObserver) {
+      try {
+        new IntersectionObserver(function (en) {
+          visible = !!(en && en[0] && en[0].isIntersecting);
+          if (visible && !gsapDrive) arm();
+        }, { threshold: 0.01 }).observe(cv);
+      } catch (e) {}
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && visible && !gsapDrive) { last = 0; arm(); }
+    });
+    if (REDUCED) { draw(0); return; }
+    if (gsapDrive) {
+      gsap.ticker.add(function (time, dMs) {
+        if (!shouldDraw()) return;
+        draw(Math.min((dMs || 16) / 1000, 0.05));
+      });
+    } else {
+      arm();
+    }
+  })();
+
+  /* ================= Den Den Mushi: "purupuru purupuru" (Web Audio) ================= */
+  var ddm = { ctx: null, endT: 0 };
+  function ringSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ddm.ctx) ddm.ctx = new AC();
+      var ac = ddm.ctx;
+      if (ac.state === "suspended" && ac.resume) ac.resume();
+      var now = ac.currentTime;
+      if (now < ddm.endT - 0.05) return;
+      var t0 = now + 0.02, burst = 0.52, gap = 0.24, NB = 2;
+      var end = t0 + NB * burst + (NB - 1) * gap + 0.05;
+      ddm.endT = end;
+      var master = ac.createGain();
+      master.gain.value = 0.0001;
+      master.connect(ac.destination);
+      for (var b = 0; b < NB; b++) {
+        var s = t0 + b * (burst + gap);
+        master.gain.setValueAtTime(0.0001, s);
+        master.gain.exponentialRampToValueAtTime(0.4, s + 0.05);
+        master.gain.setValueAtTime(0.4, s + burst - 0.09);
+        master.gain.exponentialRampToValueAtTime(0.0001, s + burst);
+      }
+      var freqs = [392, 466];
+      for (var k = 0; k < freqs.length; k++) {
+        (function (f, i) {
+          var osc = ac.createOscillator(); osc.type = "sine";
+          osc.frequency.setValueAtTime(f * 0.96, t0);
+          osc.frequency.linearRampToValueAtTime(f, t0 + 0.35);
+          var g = ac.createGain(); g.gain.value = 0.4;
+          var vib = ac.createOscillator(); vib.frequency.value = 5.5 + i * 1.7;
+          var vg = ac.createGain(); vg.gain.value = 14;
+          vib.connect(vg); vg.connect(osc.frequency);
+          var trem = ac.createOscillator(); trem.frequency.value = 17 - i * 2;
+          var tg = ac.createGain(); tg.gain.value = 0.34;
+          trem.connect(tg); tg.connect(g.gain);
+          osc.connect(g); g.connect(master);
+          osc.start(t0); vib.start(t0); trem.start(t0);
+          osc.stop(end); vib.stop(end); trem.stop(end);
+        })(freqs[k], k);
+      }
+    } catch (e) {}
+  }
+
+  function wireDDM() {
+    var btn = $("#ddmBtn"); if (!btn) return;
+    var bubble = $("#ddmBubble");
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ringSound();
+      if (bubble) {
+        bubble.classList.add("on");
+        clearTimeout(bubble._t);
+        bubble._t = setTimeout(function () { bubble.classList.remove("on"); }, 1600);
+      }
+      btn.classList.remove("ringing");
+      void btn.offsetWidth;
+      btn.classList.add("ringing");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove("ringing"); }, 1300);
+      if (window.gsap && !REDUCED) {
+        try {
+          gsap.fromTo(".ddm-shake", { x: -4, y: -1 }, {
+            x: 4, y: 1, duration: 0.07, repeat: 7, yoyo: true, ease: "none",
+            onComplete: function () { gsap.set(".ddm-shake", { x: 0, y: 0 }); }
+          });
+          gsap.fromTo("#ddmEyes", { scaleY: 1 }, {
+            scaleY: 0.45, duration: 0.11, repeat: 5, yoyo: true, ease: "power1.inOut",
+            onComplete: function () { gsap.set("#ddmEyes", { scaleY: 1 }); }
+          });
+          var mo = $("#miniEyesOpen"), mc = $("#miniEyesClosed");
+          if (mo && mc) {
+            gsap.set(mo, { opacity: 1 }); gsap.set(mc, { opacity: 0 });
+            clearTimeout(mo._t);
+            mo._t = setTimeout(function () { gsap.set(mo, { opacity: 0 }); gsap.set(mc, { opacity: 1 }); }, 2600);
+          }
+        } catch (e) {}
+      }
+    });
+  }
+  wireDDM();
+
+  /* ================= indicador: desliza para zarpar ================= */
+  (function () {
+    var h = $("#hint"); if (!h) return;
+    h.addEventListener("click", function () {
+      var el = $("#s2"); if (!el) return;
+      var y = el.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0);
+      try { window.scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); }
+      catch (e) { window.scrollTo(0, y); }
+    });
+  })();
+
+  /* ================= PARACAÍDAS: solo entra en acción si el navegador bloqueó el scroll nativo =================
+     Listeners 100% pasivos (nunca preventDefault). Si tras ~3 touchmove con el dedo moviéndose >12px
+     acumulados el scrollY NO cambió (nativo muerto), ESE gesto se conduce a mano (scrollTo 1:1) hasta
+     el touchend. Si el scroll nativo funciona, se autodescarta en el mismo gesto: interferencia cero. */
+  (function () {
+    if (!window.addEventListener) return;
+    function pageY() {
+      return window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) ||
+             (document.body && document.body.scrollTop) || 0;
+    }
+    var active = false, rescue = false, touchId = null, startY = 0, startTouchY = 0, moves = 0, lastSet = -1;
+    function reset() { active = false; rescue = false; touchId = null; moves = 0; lastSet = -1; rescueLog.active = false; }
+    window.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches.length) return;
+      if (e.touches.length > 1) { reset(); return; }
+      var t = e.target;
+      if (t && t.closest && t.closest("#ddmWrap")) return;
+      touchId = e.touches[0].identifier;
+      startY = pageY();
+      startTouchY = e.touches[0].clientY;
+      moves = 0; rescue = false; active = true; lastSet = -1;
+    }, { passive: true });
+    window.addEventListener("touchmove", function (e) {
+      if (!active || !e.touches) return;
+      var t = null;
+      for (var i = 0; i < e.touches.length; i++) if (e.touches[i].identifier === touchId) { t = e.touches[i]; break; }
+      if (!t) return;
+      var dy = startTouchY - t.clientY;
+      if (!rescue) {
+        moves++;
+        if (moves >= 3 && Math.abs(dy) > 12) {
+          if (Math.abs(pageY() - startY) < 1) { rescue = true; rescueLog.active = true; rescueLog.total += 1; }
+          else reset();
+        }
+        return;
+      }
+      var cur = pageY();
+      if (lastSet >= 0 && Math.abs(cur - lastSet) > 3) { reset(); return; }
+      var max = Math.max(0, (document.documentElement ? document.documentElement.scrollHeight : 0) - window.innerHeight);
+      var y = Math.max(0, Math.min(max, startY + dy));
+      window.scrollTo(0, y);
+      lastSet = y;
+    }, { passive: true });
+    window.addEventListener("touchend", function (e) {
+      if (!e.touches || !e.touches.length) { reset(); return; }
+      for (var i = 0; i < e.touches.length; i++) if (e.touches[i].identifier === touchId) return;
+      reset();
+    }, { passive: true });
+    window.addEventListener("touchcancel", function () { reset(); }, { passive: true });
+  })();
+
+  /* sin movimiento preferido, o sin GSAP: carta estática y legible */
+  if (REDUCED || !hasGSAP) {
+    if (REDUCED) document.body.classList.add("rm");
+    revealMode = REDUCED ? "estático (prefers-reduced-motion)" : "estático (GSAP no cargó)";
+    return;
+  }
+
+  /* ================= zona GSAP ================= */
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText && window.SplitText.create) { try { gsap.registerPlugin(SplitText); hasSplit = true; } catch (e) {} }
+  if (window.DrawSVGPlugin) { try { gsap.registerPlugin(DrawSVGPlugin); hasDraw = true; } catch (e) {} }
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  var phrase = $(".ddm-phrase");
+
+  function watchText(tl, el, finale) {
+    try {
+      if (!COMPAT.on && tl && tl.scrollTrigger && el) {
+        letterFx.push({ permanent: true, groups: [{ el: el, trig: tl.scrollTrigger, tw: tl, targets: [el], finale: !!finale }] });
+      }
+    } catch (e) {}
+  }
+
+  /* ---- intro del título (SplitText) ---- */
+  var intro = gsap.timeline({ defaults: { ease: "power2.out" } });
+  if (hasSplit && !COMPAT.on) {
+    try {
+      var tSplit = SplitText.create("#heroTitle", { type: "words", mask: "words" });
+      intro.from(tSplit.words, { yPercent: 125, opacity: 0, rotation: -6, stagger: 0.13, duration: 0.85, ease: "back.out(1.6)" }, 0.15);
+    } catch (e) {
+      intro.from("#heroTitle", { opacity: 0, y: 44, duration: 1 }, 0.15);
+    }
+  } else {
+    intro.from("#heroTitle", { opacity: 0, y: 44, duration: 1 }, 0.15);
+  }
+  intro.from(".kicker", { opacity: 0, y: 18, duration: 0.7 }, 0)
+       .from(".heroSub", { opacity: 0, y: 22, duration: 0.8 }, 0.55)
+       .from("#hint", { opacity: 0, y: 16, duration: 0.8 }, 0.9);
+
+  /* ---- salida del puerto ---- */
+  var heroExit = gsap.timeline({
+    scrollTrigger: { trigger: "#s1", start: "top top", end: "bottom top", scrub: 0.5, invalidateOnRefresh: true }
+  });
+  heroExit.to("#heroInner", { y: function () { return -0.09 * window.innerHeight; }, ease: "none" }, 0)
+           .to("#heroInner", { opacity: 0, ease: "none", duration: 0.45 }, 0.5);
+
+  /* ---- carga perezosa de k3-k5 (al acercarse) ---- */
+  (function () {
+    function load(id) {
+      var el = $(id); if (!el || el._bg) return;
+      el._bg = true;
+      var bg = el.getAttribute("data-bg");
+      if (bg) { try { el.style.backgroundImage = "url(" + bg + ")"; } catch (e) {} }
+    }
+    if ("IntersectionObserver" in window) {
+      try {
+        var io = new IntersectionObserver(function (en) {
+          for (var i = 0; i < en.length; i++) {
+            if (!en[i].isIntersecting) continue;
+            var s = en[i].target.getAttribute("data-load");
+            if (s) { load(s); io.unobserve(en[i].target); }
+          }
+        }, { rootMargin: "120% 0px" });
+        var g1 = $("#s2");     if (g1) { g1.setAttribute("data-load", "#k3"); io.observe(g1); }
+        var g2 = $("#letter"); if (g2) { g2.setAttribute("data-load", "#k4"); io.observe(g2); }
+        var g3 = $("#s4");     if (g3) { g3.setAttribute("data-load", "#k5"); io.observe(g3); }
+      } catch (e) { load("#k3"); load("#k4"); load("#k5"); }
+    } else { load("#k3"); load("#k4"); load("#k5"); }
+    setTimeout(function () { load("#k3"); load("#k4"); load("#k5"); }, 12000);
+  })();
+
+  /* ---- EL VUELO DE CÁMARA (sin pin): dolly + crossfade entre dioramas ---- */
+  /* T1: puerto -> Grand Line */
+  gsap.timeline({ scrollTrigger: { trigger: "#s2", start: "top bottom", end: "top 25%", scrub: 0.5, invalidateOnRefresh: true } })
+    .fromTo("#k1", { scale: 1, opacity: 1 }, { scale: 1.14, opacity: 0, ease: "none" }, 0)
+    .fromTo("#k2", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, ease: "none" }, 0);
+  /* T2: Grand Line -> carta */
+  gsap.timeline({ scrollTrigger: { trigger: "#letter", start: "top 100%", end: "top 20%", scrub: 0.5, invalidateOnRefresh: true } })
+    .fromTo("#k2", { scale: 1, opacity: 1 }, { scale: 1.12, opacity: 0, ease: "none" }, 0)
+    .fromTo("#k3", { scale: 1.06, opacity: 0 }, { scale: 1.05, opacity: 1, ease: "none" }, 0);
+  /* parallax suavísimo de K3 mientras se lee la carta */
+  gsap.fromTo("#k3", { scale: 1.05 }, { scale: 1, ease: "none",
+    scrollTrigger: { trigger: "#letter", start: "top 20%", end: "bottom 80%", scrub: 0.5, invalidateOnRefresh: true, immediateRender: false } });
+  /* T3: carta -> Cusco */
+  gsap.timeline({ scrollTrigger: { trigger: "#s4", start: "top bottom", end: "top 25%", scrub: 0.5, invalidateOnRefresh: true } })
+    .fromTo("#k3", { scale: 1, opacity: 1 }, { scale: 1.14, opacity: 0, ease: "none" }, 0)
+    .fromTo("#k4", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, ease: "none" }, 0);
+  /* T4: Cusco -> llegada */
+  gsap.timeline({ scrollTrigger: { trigger: "#s5", start: "top bottom", end: "top 20%", scrub: 0.5, invalidateOnRefresh: true } })
+    .fromTo("#k4", { scale: 1, opacity: 1 }, { scale: 1.12, opacity: 0, ease: "none" }, 0)
+    .fromTo("#k5", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, ease: "none" }, 0);
+
+  /* ---- K2: ruta punteada + matasello (sin DrawSVG: conservamos el punteado de mapa) ---- */
+  gsap.fromTo("#routePath", { opacity: 0 }, { opacity: 0.5, ease: "none",
+    scrollTrigger: { trigger: "#s2", start: "top 85%", end: "bottom 60%", scrub: 0.5 } });
+  gsap.to("#routePath", { strokeDashoffset: -120, duration: 9, repeat: -1, ease: "none" });
+  gsap.timeline({ scrollTrigger: { trigger: ".postmark", start: "top 90%", end: "top 55%", scrub: 0.5 } })
+    .fromTo(".postmark", { y: 80, opacity: 0, rotate: -9 }, { y: 0, opacity: 1, rotate: -2.5, ease: "none" }, 0)
+    .fromTo(".stamp", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, ease: "power2.out", duration: 0.5 }, 0.35);
+
+  /* ---- K3: el pergamino sube ---- */
+  var tlSheet = gsap.timeline({ scrollTrigger: { trigger: ".sheet", start: "top 95%", end: "top 60%", scrub: 0.5 } })
+    .from(".sheet", { y: 110, opacity: 0, ease: "none" }, 0);
+  watchText(tlSheet, $(".sheet"));
+
+  /* ---- saludo + primer párrafo (letra capital) ---- */
+  var tlSal = gsap.timeline({ scrollTrigger: { trigger: ".salutation", start: "top 88%", end: "top 50%", scrub: 0.5 } })
+    .from(".salutation", { opacity: 0, y: 42, ease: "none" }, 0);
+  watchText(tlSal, $(".salutation"));
+  var tlP1 = gsap.timeline({ scrollTrigger: { trigger: "#p1", start: "top 88%", end: "top 42%", scrub: 0.5 } })
+    .from(".dropcap", { opacity: 0, y: 26, ease: "none", duration: 0.35 }, 0)
+    .from("#p1", { opacity: 0, y: 54, ease: "none", duration: 0.7 }, 0.1);
+  watchText(tlP1, $("#p1"));
+
+  /* ---- firma: floreado + copo (a prueba de trazos a medias) ---- */
+  gsap.set("#copo", { opacity: 0 });
+  if (hasDraw) { try { gsap.set("#flourishPath", { drawSVG: "0%" }); } catch (e) {} }
+  else { try { gsap.set("#flourish", { scaleX: 0, transformOrigin: "100% 50%" }); } catch (e) {} }
+  var tlFirma = gsap.timeline({ scrollTrigger: { trigger: ".firma", start: "top 88%", end: "top 46%", scrub: 0.5 } })
+    .from(".firma", { opacity: 0, y: 44, ease: "none" }, 0);
+  watchText(tlFirma, $(".firma"), true);
+  var finaleDone = false;
+  function runFinale() {
+    if (finaleDone) return;
+    finaleDone = true;
+    if (hasDraw) {
+      var ft = gsap.fromTo("#flourishPath", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.2, ease: "power2.out" });
+      gsap.delayedCall(2.2, function () {
+        try { if (ft && ft.progress() < 1) gsap.set("#flourishPath", { drawSVG: "100%" }); } catch (e) {}
+      });
+    } else {
+      gsap.fromTo("#flourish", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out", transformOrigin: "100% 50%" });
+    }
+    gsap.timeline()
+      .fromTo("#copo", { y: -150, x: 30, rotation: -100, opacity: 0, scale: 1.25 },
+                        { y: 0, x: 0, rotation: 0, opacity: 1, scale: 1, duration: 1.6, ease: "power2.in" })
+      .to("#copo", { rotation: 6, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" });
+  }
+  ScrollTrigger.create({
+    trigger: ".firma", start: "top 72%", once: true,
+    onEnter: runFinale
+  });
+
+  /* ---- K5: microcierre ---- */
+  var tlMc = gsap.timeline({ scrollTrigger: { trigger: "#microcierre", start: "top 92%", end: "top 55%", scrub: 0.5 } })
+    .from("#microcierre", { opacity: 0, y: 38, ease: "none" }, 0);
+  watchText(tlMc, $("#microcierre"));
+
+  /* ---- caracol flotante respira y parpadea ---- */
+  gsap.to("#ddmWrap", { scale: 1.05, duration: 1.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
+  (function blinkLoop() {
+    gsap.to("#ddmEyes", { scaleY: 0.08, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: "50% 90%",
+      onComplete: function () { gsap.delayedCall(3.4 + Math.random() * 2.6, blinkLoop); } });
+  })();
+
+  /* ---- texto de la carta: UN GRAN SLIDE (fade IO) + subrayado scrub ---- */
+  function killAllFx() {
+    letterFx.forEach(function (fx) {
+      try {
+        if (fx.groups) fx.groups.forEach(function (g) {
+          if (g.tw) g.tw.kill();
+          if (g.trig) g.trig.kill();
+        });
+        if (fx.split) fx.split.revert();
+      } catch (e) {}
+    });
+    letterFx = [];
+  }
+
+  function buildLetterFX() {
+    if (COMPAT.on) return;
+    revealMode = "fade simple + subrayado scrub";
+    compatFade();
+    if (phrase) {
+      var uo = { u: 0 };
+      var utw = gsap.to(uo, { u: 1, ease: "power1.inOut", duration: 1,
+        onUpdate: function () { phrase.style.backgroundSize = (uo.u * 100).toFixed(1) + "% 2px"; } });
+      var utrig = ScrollTrigger.create({ trigger: phrase, start: "top 74%", end: "top 34%", scrub: 0.5, animation: utw });
+      try { utw.progress(utrig.progress); } catch (e) {}
+      letterFx.push({ groups: [{ el: phrase, trig: utrig, tw: utw, targets: [phrase] }] });
+    }
+    ScrollTrigger.refresh();
+  }
+  buildLetterFX();
+
+  /* ---- watchdog anti-blanco (~2.5 Hz) ---- */
+  var wdAcc = 0;
+  gsap.ticker.add(function (time, dMs) {
+    wdAcc += dMs || 16;
+    if (wdAcc < 400) return;
+    wdAcc = 0;
+    if (document.hidden || !letterFx.length) return;
+    var vh = window.innerHeight, offenders = [];
+    for (var f = 0; f < letterFx.length; f++) {
+      var groups = letterFx[f].groups; if (!groups) continue;
+      for (var g = 0; g < groups.length; g++) {
+        var gr = groups[g];
+        if (!gr.el || gr.done) continue;
+        if (!gr.trig) { gr.done = true; continue; }
+        var r = gr.el.getBoundingClientRect();
+        var inZone = r.top < vh * 0.62 && r.bottom > 0;
+        if (gr.trig.progress >= 0.999) {
+          if (inZone) { try { gr.tw.progress(1); } catch (e) {} }
+          gr.done = true;
+        } else if (inZone) {
+          offenders.push(gr);
+        }
+      }
+    }
+    for (var o = 0; o < offenders.length; o++) {
+      var og = offenders[o];
+      var tp = 0;
+      try { tp = og.tw.progress(); } catch (e) { tp = 0; }
+      try { og.tw.progress(1); } catch (e) {}
+      if (og.finale) { try { runFinale(); } catch (e) {} }
+      if (tp < 0.99) og.forced = (og.forced || 0) + 1;
+      if (og.forced >= 3) {
+        try { og.trig.kill(); } catch (e) {}
+        try { gsap.set(og.targets, { yPercent: 0, opacity: 1 }); } catch (e) {}
+        og.done = true;
+      }
+    }
+  });
+
+  /* ---- progreso ---- */
+  ScrollTrigger.create({
+    trigger: "#page", start: "top top", end: "bottom bottom",
+    onUpdate: function (self) { gsap.set("#progress", { scaleX: self.progress }); }
+  });
+
+  /* ---- refresh ÚNICO al estabilizarse la barra de URL (Android/iOS ±56px) ---- */
+  var lastH = window.innerHeight, hRT = null;
+  window.addEventListener("resize", function () {
+    var h = window.innerHeight;
+    if (Math.abs(h - lastH) <= 40) return;
+    lastH = h;
+    if (hRT) clearTimeout(hRT);
+    hRT = setTimeout(function () {
+      hRT = null;
+      try { ScrollTrigger.refresh(); } catch (e) {}
+      try {
+        var vh2 = window.innerHeight;
+        for (var f = 0; f < letterFx.length; f++) {
+          var grs = letterFx[f].groups; if (!grs) continue;
+          for (var g = 0; g < grs.length; g++) {
+            var gr = grs[g];
+            if (!gr || !gr.el || !gr.trig || gr.done || gr.trig.progress >= 0.99) continue;
+            var r2 = gr.el.getBoundingClientRect();
+            if (r2.top < vh2 * 0.62 && r2.bottom > 0) { try { gr.tw.progress(1); } catch (e) {} }
+          }
+        }
+      } catch (e) {}
+    }, 350);
+  });
+})();
+</script>
+</body>
+</html>
